@@ -1,0 +1,39 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api # 接口前缀
+
+spring:
+  application:
+    name: webspring
+  # 数据源配置，使用的是MySQL数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/product_management?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: root # 修改为你的MySQL用户名
+    password: 123456 # 修改为你的MySQL密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置，使用HikariCP连接池
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+
+  # MyBatis-Plus配置
+  mybatis-plus:
+    mapper-locations: classpath:mapper/*.xml # Mapper XML文件位置
+    type-aliases-package: com.example.productmanagement.entity # 实体类包路径
+    configuration:
+      map-underscore-to-camel-case: true # 开启驼峰命名转换，如user_id转为userId
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开启SQL日志输出
+    global-config:
+      db-config:
+        id-type: AUTO # 主键策略
+        field-strategy: IGNORED # 全局字段策略，允许更新所有字段包括null值
+
+# 日志配置，将根级别设置为DEBUG，将INFO用于其他包
+logging:
+  level:
+    root: INFO
+    com.example.productmanagement.mapper: DEBUG # 显示Mapper执行的SQL语句
+    org.springframework.security: INFO

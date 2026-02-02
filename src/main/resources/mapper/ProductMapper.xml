@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.productmanagement.mapper.ProductMapper">
+    <select id="selectByUserId" resultType="com.example.productmanagement.entity.Product">
+        SELECT id, name, description, user_id AS userId, price, version, create_time AS createTime, update_time AS updateTime
+        FROM products
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>

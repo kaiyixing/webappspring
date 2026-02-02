@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.productmanagement.mapper.CommentMapper">
+    <select id="selectByProductId" resultType="com.example.productmanagement.entity.Comment">
+        SELECT id, product_id AS productId, user_id AS userId, content, create_time AS createTime
+        FROM comments
+        WHERE product_id = #{productId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>
